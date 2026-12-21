@@ -36,8 +36,8 @@ PYTHONPATH=src .venv/bin/python -m aibrain.demo
 2. Tier 2: closing runs at once for the owner, anything else needs a one-time ticket
    ambient speech asks to set the dial     -> denied: origin
    the local model asks to set the dial    -> denied: local_llm
-   the owner asks to OPEN the door         -> denied: close_only
-   the owner asks to close the door        -> done, runs: 1
+   the owner asks to OPEN the example door -> denied: close_only
+   the owner asks to close the example door-> done, runs: 1
    (close-now: the owner's own close needs no second yes)
    the owner asks to set the dial to 3     -> needs_confirm: confirm
    prompt to the owner: You asked me to set the example dial target level to 3 (by voice, 14:05). Confirm? Reply YES 4827 within 60 seconds.
@@ -66,7 +66,7 @@ The ticket code and the clock are fixed so every run prints the same. In scene 3
 
 A robot that listens to a room hears everything in it, including speech not meant for it. A language model that can be talked into things should not decide whether wheels turn or a door closes. Here the model can only ask. Code decides, and the first thing it checks is where the instruction came from.
 
-The same pattern fits marketing and go-to-market work, where an agent sends email or changes a CRM record. Label where each instruction came from, have a person approve the risky actions with a one-time ticket, and make code the gate.
+An agent that sends email or changes a CRM record needs the same three things: a label on where each instruction came from, a person's approval on the risky actions, and code as the gate.
 
 ## How it works
 
@@ -120,7 +120,7 @@ PYTHONPATH=src .venv/bin/python -m tests.eval.routing
 ops/gate/gate.sh fast
 ```
 
-About 3,000 tests in about 35 seconds on the MacBook Air. They cover the taint rules, the governor's decision for every origin and state, the stop path under a blocked event loop, the ticket state machine, the privacy gate, and the body port over the simulated link. The gate runs ruff, a secrets scanner, a critical-paths check and the tests.
+About 3,000 tests in about 35 seconds on an Apple Silicon Mac. They cover the taint rules, the governor's decision for every origin and state, the stop path under a blocked event loop, the ticket state machine, the privacy gate, and the body port over the simulated link. The gate runs ruff, a secrets scanner, a critical-paths check and the tests.
 
 GitHub runs the lint, the secrets scan and the tests on a macOS runner on every push to `main`.
 
@@ -129,13 +129,13 @@ GitHub runs the lint, the secrets scan and the tests on a macOS runner on every 
 - In this repo an origin is a label the caller passes. The code that assigns it (identity, the allow-list) is in the private modules.
 - Everything here was tested against fakes and a simulated link. Nothing in it has been shown to make a physical robot safe.
 - The voice-turn motion gate does not follow a hop through a raw thread. [docs/SAFETY.md](docs/SAFETY.md) lists this and the other known limits.
-- Not affiliated with Enabot.
+- Not affiliated with Enabot, Apple or Anthropic. Their names are their trademarks.
 
 ## How I built this
 
 I built this with Claude Code. The goal, the safety rules and the decisions along the way were mine. Claude Code wrote most of the code and the tests to my direction.
 
-The private project is about 137,000 lines of source built this way in eight weeks, so what this repo shows is the direction, the rules and the review, not typing.
+The private project is about 137,000 lines of source, built this way over eight weeks. This repo is the part of it I can publish.
 
 ## Licence
 
