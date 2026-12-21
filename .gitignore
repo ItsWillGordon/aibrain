@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
+.env
+.claude/
+*.log
+*.tmp
+# runtime data never belongs in the repo (the secrets scanner reads this list)
+secrets/
+creds/
+state/
+*.token
+*.db
+*.pem
+*.key

@@ -1,0 +1,14 @@
+# Exact pins for CI and for a plain `pip install -r requirements-dev.txt` (same versions as pyproject.toml).
+msgspec==0.22.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+psutil==7.2.2
+pytest==9.1.1
+pytest-asyncio==1.4.0
+pytest-timeout==2.4.0
+pytest-randomly==5.0.0
+hypothesis==6.168.3
+coverage==7.16.2
+ruff==0.16.9
+# build backend, pinned so `pip install -e . --no-deps --no-build-isolation` builds with a known version
+hatchling==1.33.0

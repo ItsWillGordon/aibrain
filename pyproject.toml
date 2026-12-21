@@ -1,0 +1,58 @@
+[project]
+name = "aibrain"
+version = "1.0.0"
+description = "Local-first brain for a small home companion robot: asyncio core, safety governor, taint-checked commands, simulator and tests"
+readme = "README.md"
+requires-python = "==3.14.*"
+dependencies = [
+    "msgspec==0.22.0",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "psutil==7.2.2",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aibrain"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "pytest-timeout==2.4.0",
+    "pytest-randomly==5.0.0",
+    "hypothesis==6.168.3",
+    "coverage==7.16.2",
+    "ruff==0.16.9",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "ASYNC", "UP", "S", "PERF", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S603", "S607"]
+# ops/ is stdlib-only gate tooling kept compatible with the system Python 3.9 (120 columns)
+"ops/**" = ["E501", "UP", "PERF", "RUF005", "S603", "S607"]
+"tests/unit/ops/**" = ["E501", "UP", "PERF", "RUF005"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+timeout = 10
+pythonpath = ["src", "."]
+markers = [
+    "unit: fast in-process tests",
+    "sim: simulator acceptance tests",
+    "safety: protected safety tests (add, never weaken)",
+    "eval: routing evals (explicit only)",
+    "wallclock: needs real time (sockets, threads, short timers); CI runs these with wider margins",
+]
+addopts = "-q --tb=short -p randomly"
+testpaths = ["tests/unit", "tests/sim"]
