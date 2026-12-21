@@ -15,8 +15,7 @@ You need Python 3.14. The pins are exact.
 ```bash
 python3.14 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/pip install -e . --no-deps --no-build-isolation
-.venv/bin/python -m aibrain.demo
+PYTHONPATH=src .venv/bin/python -m aibrain.demo
 ```
 
 `uv sync` should also work, but I have not tested it for this copy.
@@ -117,7 +116,7 @@ You can't drive a robot from this repo alone. To use the core with your own link
 
 ```bash
 .venv/bin/python -m pytest
-.venv/bin/python -m tests.eval.routing
+PYTHONPATH=src .venv/bin/python -m tests.eval.routing
 ops/gate/gate.sh fast
 ```
 
