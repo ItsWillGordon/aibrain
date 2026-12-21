@@ -122,7 +122,7 @@ ops/gate/gate.sh fast
 
 About 3,000 tests in about 35 seconds on the MacBook Air. They cover the taint rules, the governor's decision for every origin and state, the stop path under a blocked event loop, the ticket state machine, the privacy gate, and the body port over the simulated link. The gate runs ruff, a secrets scanner, a critical-paths check and the tests.
 
-CI is set up for macOS and has not run yet.
+GitHub runs the lint, the secrets scan and the tests on a macOS runner on every push to `main`.
 
 ## Limits and safety notes
 
