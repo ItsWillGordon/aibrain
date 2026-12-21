@@ -1,64 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title id="t">AI agent guardrails: four layers send requests through one governor</title>
-  <desc id="d">Reflection, deliberation, skills and reflexes all send motion requests through one governor in front of the body port. STOP goes around the governor and is never refused.</desc>
-  <rect width="1200" height="630" fill="#f4f4f2"/>
-
-  <text x="60" y="70" font-size="34" font-weight="700" fill="#1c1c1e">The LLM is never in the control loop</text>
-  <text x="60" y="104" font-size="19" fill="#5c5c60">Four layers ask. One governor, in code, decides. STOP goes around it.</text>
-
-  <!-- layers -->
-  <g font-size="21" font-weight="600" fill="#1c1c1e">
-    <rect x="60" y="150" width="520" height="84" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
-    <text x="84" y="186">Reflection</text>
-    <rect x="60" y="250" width="520" height="84" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
-    <text x="84" y="286">Deliberation</text>
-    <rect x="60" y="350" width="520" height="84" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
-    <text x="84" y="386">Skills</text>
-    <rect x="60" y="450" width="520" height="84" rx="10" fill="#ffffff" stroke="#8a8a8e" stroke-width="1.5"/>
-    <text x="84" y="486">Reflexes</text>
-  </g>
-  <g font-size="16" fill="#5c5c60">
-    <text x="84" y="212">offline, while docked: memory consolidation</text>
-    <text x="84" y="312">local LLM first, a larger hosted model only on escalation</text>
-    <text x="84" y="412">code: dock, turn, look</text>
-    <text x="84" y="512">code, instant: stop word, battery floor, watchdog</text>
-  </g>
-  <!-- requests into the governor -->
-  <g stroke="#8a8a8e" stroke-width="2" fill="none">
-    <path d="M580 192 H640 V330 H694"/>
-    <path d="M580 292 H640"/>
-    <path d="M580 392 H640 V330"/>
-    <path d="M580 478 H640 V392"/>
-  </g>
-  <path d="M694 330 l-12 -7 v14 z" fill="#8a8a8e"/>
-
-  <!-- governor -->
-  <rect x="700" y="232" width="200" height="196" rx="12" fill="#b3401f"/>
-  <text x="800" y="276" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Governor</text>
-  <g font-size="15" fill="#ffffff" text-anchor="middle">
-    <text x="800" y="308">who asked (taint)</text>
-    <text x="800" y="332">halt latch</text>
-    <text x="800" y="356">axis cap, burst length</text>
-    <text x="800" y="380">battery, fresh telemetry</text>
-    <text x="800" y="404">refuse, never clamp</text>
-  </g>
-
-  <!-- body port and link -->
-  <path d="M900 330 H954" stroke="#8a8a8e" stroke-width="2" fill="none"/>
-  <path d="M954 330 l-12 -7 v14 z" fill="#8a8a8e"/>
-  <rect x="960" y="282" width="180" height="96" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
-  <text x="1050" y="322" font-size="21" font-weight="600" fill="#1c1c1e" text-anchor="middle">Body port</text>
-  <text x="1050" y="348" font-size="15" fill="#5c5c60" text-anchor="middle">setpoints with a deadman</text>
-  <path d="M1050 378 V436" stroke="#8a8a8e" stroke-width="2" fill="none"/>
-  <path d="M1050 442 l-7 -12 h14 z" fill="#8a8a8e"/>
-  <rect x="960" y="446" width="180" height="88" rx="10" fill="#e6e6e3" stroke="#c9c9cc" stroke-width="1.5"/>
-  <text x="1050" y="484" font-size="21" font-weight="600" fill="#1c1c1e" text-anchor="middle">Robot</text>
-  <text x="1050" y="510" font-size="15" fill="#5c5c60" text-anchor="middle">simulated in this repo</text>
-
-  <!-- stop path -->
-  <path d="M580 510 H954" stroke="#b3401f" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
-  <path d="M954 510 l-13 -8 v16 z" fill="#b3401f"/>
-  <text x="768" y="500" font-size="16" font-weight="700" fill="#b3401f" text-anchor="middle">STOP: own thread, never gated, never refused</text>
-
-  <text x="60" y="590" font-size="16" fill="#5c5c60">Prompts are never the enforcement layer. Ambient speech and text the camera reads cannot start any action.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 612" width="1200" height="612" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">AI agent guardrails: four layers send requests through one governor</title>
+<desc id="d">Reflection, deliberation, skills and reflexes all send motion requests through one governor in front of the body port. STOP goes around the governor and is never refused.</desc>
+<rect width="1200" height="612" rx="16" fill="#f5f5f7"/>
+<text x="48" y="76" font-size="24" font-weight="600" letter-spacing="-0.2" fill="#1d1d1f">The LLM is never in the control loop</text>
+<text x="48" y="104" font-size="15" fill="#6e6e73">Four layers ask. One governor, in code, decides. STOP goes around it.</text>
+<rect x="48" y="136" width="520" height="84" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="68" y="172" font-size="18" font-weight="600" fill="#1d1d1f">Reflection</text>
+<text x="68" y="198" font-size="15" fill="#6e6e73">offline, while docked: memory consolidation</text>
+<rect x="48" y="236" width="520" height="84" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="68" y="272" font-size="18" font-weight="600" fill="#1d1d1f">Deliberation</text>
+<text x="68" y="298" font-size="15" fill="#6e6e73">local LLM first, a larger hosted model only on escalation</text>
+<rect x="48" y="336" width="520" height="84" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="68" y="372" font-size="18" font-weight="600" fill="#1d1d1f">Skills</text>
+<text x="68" y="398" font-size="15" fill="#6e6e73">code: dock, turn, look</text>
+<rect x="48" y="436" width="520" height="84" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="68" y="472" font-size="18" font-weight="600" fill="#1d1d1f">Reflexes</text>
+<text x="68" y="498" font-size="15" fill="#6e6e73">code, instant: stop word, battery floor, watchdog</text>
+<path d="M568 178 L632 178" fill="none" stroke="#6e6e73" stroke-width="1.5"/>
+<path d="M568 278 L632 278" fill="none" stroke="#6e6e73" stroke-width="1.5"/>
+<path d="M568 378 L632 378" fill="none" stroke="#6e6e73" stroke-width="1.5"/>
+<path d="M568 456 L632 456" fill="none" stroke="#6e6e73" stroke-width="1.5"/>
+<path d="M632 178 L632 456" fill="none" stroke="#6e6e73" stroke-width="1.5"/>
+<path d="M632 328 L690 328" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M683 333 L690 328 L683 323" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="696" y="228" width="208" height="200" rx="16" fill="#ffffff" stroke="#b84e1f" stroke-width="1.5"/>
+<text x="800" y="266" font-size="18" font-weight="600" text-anchor="middle" fill="#1d1d1f">Governor</text>
+<text x="800" y="298" font-size="15" text-anchor="middle" fill="#6e6e73">who asked (taint)</text>
+<text x="800" y="322" font-size="15" text-anchor="middle" fill="#6e6e73">halt latch</text>
+<text x="800" y="346" font-size="15" text-anchor="middle" fill="#6e6e73">axis cap, burst length</text>
+<text x="800" y="370" font-size="15" text-anchor="middle" fill="#6e6e73">battery, fresh telemetry</text>
+<text x="800" y="394" font-size="15" text-anchor="middle" fill="#6e6e73">refuse, never clamp</text>
+<path d="M910 328 L962 328" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M955 333 L962 328 L955 323" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="968" y="280" width="184" height="96" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="1060" y="322" font-size="18" font-weight="600" text-anchor="middle" fill="#1d1d1f">Body port</text>
+<text x="1060" y="346" font-size="13" text-anchor="middle" fill="#6e6e73">setpoints with a deadman</text>
+<path d="M1060 382 L1060 430" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M1055 423 L1060 430 L1065 423" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="968" y="436" width="184" height="84" rx="16" fill="#e8e8ed" stroke="#6e6e73" stroke-width="1.5"/>
+<text x="1060" y="472" font-size="18" font-weight="600" text-anchor="middle" fill="#1d1d1f">Robot</text>
+<text x="1060" y="496" font-size="13" text-anchor="middle" fill="#1d1d1f">simulated in this repo</text>
+<path d="M574 498 L962 498" fill="none" stroke="#b84e1f" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M955 503 L962 498 L955 493" fill="none" stroke="#b84e1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="768" y="486" font-size="15" font-weight="600" text-anchor="middle" fill="#b84e1f">STOP: own thread, never gated, never refused</text>
+<text x="48" y="564" font-size="15" fill="#6e6e73">Prompts are never the enforcement layer. Ambient speech and text the camera reads cannot start any action.</text>
 </svg>

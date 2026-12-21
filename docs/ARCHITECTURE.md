@@ -9,7 +9,7 @@ This is a public rewrite of the design document the private project is built fro
 3. The router is local-first and biased toward speed. It escalates only when clearly needed, on failure, or when the owner asks.
 4. Prompts stay small. The system block is byte-stable, changing state rides in the newest user turn, memory is fetched on demand inside a hard budget, and an escalation gets a pointer to files instead of the files.
 5. One asyncio core plus isolated workers. Any worker can die or be unloaded without touching the stop path.
-6. Defaults fail safe. Public mode when unsure. Unknown people store nothing. Unknown targets need confirmation. Motion only while the deadman is fed.
+6. Defaults fail safe: public mode when unsure, nothing stored for unknown people, confirmation for unknown targets, and motion only while the deadman is fed.
 7. Everything on the host is reversible: an install manifest, a health gate, pinned versions.
 
 ## 2. Processes

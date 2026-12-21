@@ -1,14 +1,14 @@
-# aibrain: a local-first AI robot assistant with AI agent guardrails enforced in code
+# aibrain: a local-first robot assistant with AI agent guardrails enforced in code
 
 The core of an agent system that runs a small home robot from an 8 GB MacBook Air, with taint-checked commands, a safety governor and human-in-the-loop approval for risky actions, all runnable against a simulator.
 
-![AI agent guardrails: four layers send requests through one governor in front of the body port, and STOP goes around it](docs/img/layers.svg)
+![Terminal output of the demo's first scene: a voice in the room saying 'drive on' is refused as origin_not_allowed with 0 frames sent, and the owner's request over the 0.4 cap is refused, never clamped](docs/img/demo-taint.png)
 
-The robot is an Enabot EBO SE. A local LLM (llama.cpp) handles most turns; a larger hosted model is used only on escalation. The LLM is never in the real-time control loop. Safety and privacy are enforced in code at single choke points, never in prompts.
+The robot is an Enabot EBO SE. A local LLM (llama.cpp) handles most turns. A larger hosted model is used only on escalation. The LLM is never in the real-time control loop. Safety and privacy are enforced in code at single choke points, never in prompts.
 
-It is the part of the private project I can publish, and runs with no robot, no model and no network. This repo was published as a snapshot on Dec 21, 2026; the private history stays private.
+It is the part of the private project I can publish, and runs with no robot, no model and no network. This repo was published as a snapshot on Dec 21, 2026. The private history stays private.
 
-## Try it in two minutes
+## Run the demo against the simulator
 
 You need Python 3.14. The pins are exact.
 
@@ -60,15 +60,17 @@ PYTHONPATH=src .venv/bin/python -m aibrain.demo
    a new drive before the owner resumes -> refused: halted
 ```
 
-The ticket code and the clock are fixed so every run prints the same. In scene 3 the deadman cut is the simulated link; the watchdog and the stop thread are the brain's own.
+The ticket code and the clock are fixed so every run prints the same. In scene 3 the deadman cut is the simulated link. The watchdog and the stop thread are the brain's own.
 
-## Why AI agent safety belongs in code, not prompts
+## Why the safety rules live in code
 
 A robot that listens to a room hears everything in it, including speech not meant for it. A language model that can be talked into things should not decide whether wheels turn or a door closes. Here the model can only ask. Code decides, and the first thing it checks is where the instruction came from.
 
 An agent that sends email or changes a CRM record needs the same three things: a label on where each instruction came from, a person's approval on the risky actions, and code as the gate.
 
 ## How it works
+
+![Diagram of the layers: four layers send requests through one governor in front of the body port, and STOP goes around it](docs/img/layers.svg)
 
 | Piece | What it does | Where |
 |---|---|---|
@@ -91,9 +93,9 @@ The private project is about 137,000 lines of Python source, plus Swift, with 1,
 
 The home, navigation and messaging modules are private because they describe my home. Voice, perception and identity are private because they depend on personal data. The robot link is private and not part of this repo.
 
-Written for this repo (labelled): `sim/`, the demo, `body/link_api.py`, the supervisor's `main()`, `ConfirmFlow.request`, the routing examples, and their tests. The supervisor is trimmed and says so. A review before publishing changed code too; [NOTES.txt](NOTES.txt) lists what it found.
+These were written for this repo and are labelled as such: `sim/`, the demo, `body/link_api.py`, the supervisor's `main()`, `ConfirmFlow.request`, the routing examples, and their tests. The supervisor is trimmed and says so. A review before publishing changed code too; [NOTES.txt](NOTES.txt) lists what it found.
 
-## Setup for real use
+## Using the core with your own robot link
 
 You can't drive a robot from this repo alone. To use the core with your own link, implement `BridgeLike` from [body/port.py](src/aibrain/body/port.py), as [sim/link.py](src/aibrain/sim/link.py) does.
 
@@ -106,11 +108,11 @@ You can't drive a robot from this repo alone. To use the core with your own link
 | Tokens | Keychain item `aibrain-api-bearer`, or a 0600 file under `<data root>/secrets/` |
 | Gate and tests | `AIBRAIN_PY`, `AIBRAIN_COV_MIN`, `AIBRAIN_GATE_LOG`, `AIBRAIN_WALLCLOCK_SLACK`: see [ops/gate/gate.sh](ops/gate/gate.sh). [models.lock](models.lock) lists pinned public model files; nothing downloads them. |
 
-## What went wrong along the way
+## Three faults and their fixes
 
-- **The governor fought itself (Nov 15, 2026).** Unloading the local model freed about 3.3 GB, which cleared the signal that caused the unload, so the model reloaded and the signal came back. The fix was a hold before a restore that doubles each time.
-- **Tests passed on inputs the system can't produce (Oct 9, 2026).** One review found three faults in code that had passed every unit test. A regression test now builds its input through the producing code or a recorded trace.
-- **The review of this copy found holes in claims I had written down.** An ambient "yes" could confirm a ticket, and "please stop" was not a stop. Both are fixed, with tests.
+- Nov 15, 2026: the governor fought itself. Unloading the local model freed about 3.3 GB, which cleared the signal that caused the unload, so the model reloaded and the signal came back. The fix was a hold before a restore that doubles each time.
+- Oct 9, 2026: tests passed on inputs the system can't produce. One review found three faults in code that had passed every unit test. A regression test now builds its input through the producing code or a recorded trace.
+- The review of this copy found holes in claims I had written down. An ambient "yes" could confirm a ticket, and "please stop" was not a stop. Both are fixed, with tests.
 
 ## Tests
 
@@ -133,9 +135,7 @@ GitHub runs the lint, the secrets scan and the tests on a macOS runner on every 
 
 ## How I built this
 
-I built this with Claude Code. The goal, the safety rules and the decisions along the way were mine. Claude Code wrote most of the code and the tests to my direction.
-
-The private project is about 137,000 lines of source, built this way over eight weeks. This repo is the part of it I can publish.
+The goal, the safety rules and the decisions along the way were mine. I built it with Claude Code, which wrote most of the code and the tests to my direction, and the private project was built the same way.
 
 ## Licence
 
