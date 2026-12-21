@@ -1,0 +1,150 @@
+Notes from the build
+====================
+
+Engineering items taken from the private project's log: its lessons file, its
+risk register and the notes in the code. Anything about my home, the robot or
+the build process is cut. Memory numbers are from the 8 GB MacBook Air the
+project runs on.
+
+The private project started on Sep 29, 2026.
+
+
+From the risk register (first written Sep 29, 2026)
+---------------------------------------------------
+These are the risks that shaped the parts published here. Probabilities are
+the estimates written at the time.
+
+RAM exhaustion. Design sum for an engaged session with a desktop app open was
+7.7 to 10.6 GB against 8 GB. Rated high (60%). Plan: a memory governor keyed
+on compressor-occupied pages and pageout and swapout rates, lazy loading, the
+smallest local model the evals allow. This became core/governor.py.
+
+Prompt injection through things the robot hears, reads or is texted. Rated
+30%. Plan: taint by origin, allow-lists, tickets in code, no tool calls from
+an untrusted origin. This became Origin in core/events.py.
+
+Thermal throttling on a fanless machine. Rated 45%. Plan: a thermal ladder.
+Fair stops batch jobs, serious cuts vision frame rate and consolidation,
+critical leaves text only. This is thermal_actions in core/governor.py.
+
+Safety code has subtle bugs, or a later change weakens a test. Rated 30%.
+Plan: protected test paths (add, never weaken), mutation testing on the
+safety modules, an independent review of every phase.
+
+Timing tests flaky on a shared 8 GB machine. Rated 35%. Plan: medians, a
+memory-pressure check before a timing run, one gate at a time.
+
+
+Oct 9, 2026
+-----------
+Three faults were found in one review, in code that had passed every unit
+test and the fake-parity suite.
+
+1. A filter was proven only on timestamps the real producer cannot generate.
+2. A "busy" check listed some session states and treated one it did not list
+   as clean.
+3. An expected result ignored the order of two checks on the real side,
+   because the fake had no model of the stop latch.
+
+The lesson as written that day: a test that injects inputs the real producer
+cannot generate proves nothing.
+
+Rules adopted:
+- A regression test for a failure seen only on the real system builds its
+  inputs through the real producer's code path or a recorded trace. Never
+  hand-written values.
+- A safety decision that depends on a state is an explicit switch over every
+  enum state, with a test per state.
+- A fake that lacks a state the checked branch reads is a gap to list, not a
+  free pass.
+
+
+Nov 14, 2026
+------------
+Test isolation. An emergency stop sets a process-wide latch that only the
+owner's resume clears. A test that drove the real halt path left it set, and
+29 tests in another package then read the outcome "halted". Fixed with a
+fixture that resets the latch after each test.
+
+
+Nov 15, 2026
+------------
+Governor calibration with the local model loaded (4.35 GB wired). Each line
+here is from a code note dated that day.
+
+- After a boot, swap went from 0 to 909 MB in the first 4.5 minutes and was
+  flat from 5.5 minutes. The swap-growth rule read that as a leak and held the
+  governor at L3 for an hour. Fix: swap growth counts only from 15 minutes
+  after boot (swap_settle_s = 900).
+
+- Shed and reload loop. At L3 the governor unloads the local model. That
+  freed about 3.3 GB and dropped swap from 1.25 to 0.67 GB, which cleared the
+  swap signal that caused the shed. The level fell, the model reloaded, the
+  signal came back. L3, shed, L2, restore, L3. Fix: a restore hold. The level
+  must stay below L3 for a minimum time before a restore, and the hold doubles
+  each time the same shedder is shed again soon after a restore.
+
+- Dips of free memory under the L2 threshold lasted up to 36 s. A band now
+  latches only after 45 s in it.
+
+- Idle free memory with the model loaded: 818 to 1044 MB. Compressor growth
+  over 10 minutes at steady state: 370 MB at most.
+
+
+Undated notes in the code
+-------------------------
+Sawtooth. A free-memory figure that popped a few MB over a threshold could
+dodge the latch. Fix: a small pause zone, and a duty rule, so a band the
+figure sat in for 70% of the last 180 s latches as well.
+
+Config file name. The core read one file name and the install scripts wrote
+another. Every setting written by the scripts went unread and the core ran on
+code defaults without saying so. Fix: one constant for the name and a warning
+when the file is missing.
+
+Keychain at login. launchd can start the core while the Keychain is still
+slow to answer. The lookup has a 3 s timeout and a single miss crashed the
+start with "core token not available". Fix: retry inside a 15 s deadline,
+and only when a wait plus one full lookup still fits.
+
+A task cancelled before its first step never awaits its coroutine, and Python
+warns "coroutine was never awaited". The bus's spawn() closes the coroutine
+when the task is done.
+
+
+Dec 21, 2026, preparing this public copy
+----------------------------------------
+A review of the public copy before publishing found these. Each is fixed here
+with a test.
+
+- critical_paths_check.py normalised a path with lstrip("./"). That strips
+  characters, not a prefix, so it ate the leading dot of dotfile paths and
+  ".github/..." could never match a rule.
+
+- An in-person "yes" took no origin. Good-looking evidence a few seconds old
+  plus a "yes" from anywhere confirmed a ticket. on_in_person now takes the
+  utterance's origin and only an owner-verified one goes further.
+
+- A confirmation flow built with no halt source or no mode source approved a
+  message reply. It now approves nothing.
+
+- The battery-floor dock was authorised by a task id string any caller could
+  pass. It is now a grant object bound once at wiring.
+
+- "please stop" and "stop now" were not STOP, and a stop followed by enough
+  punctuation went over the length cap and matched nothing.
+
+- The secrets scanner's history mode could be made to skip a line that
+  started with "++ ", and it missed files whose names git quotes.
+
+- The one-time ticket code was stored as a bare hash of four digits. It is
+  now a salted keyed hash.
+
+Still open, and said so in docs/SAFETY.md: the voice-turn motion gate does
+not follow a hop through a raw thread, and drive bursts end on the event
+loop's timer.
+
+Coverage of the nine safety-critical files is printed by
+ops/gate/cov_safety.sh. body/port.py is the low one, because the turn and
+undock skills and the motion guard that exercise the rest of it are not
+published.

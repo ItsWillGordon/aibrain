@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">AI agent guardrails: four layers send requests through one governor</title>
+  <desc id="d">Reflection, deliberation, skills and reflexes all send motion requests through one governor in front of the body port. STOP goes around the governor and is never refused.</desc>
+  <rect width="1200" height="630" fill="#f4f4f2"/>
+
+  <text x="60" y="70" font-size="34" font-weight="700" fill="#1c1c1e">The LLM is never in the control loop</text>
+  <text x="60" y="104" font-size="19" fill="#5c5c60">Four layers ask. One governor, in code, decides. STOP goes around it.</text>
+
+  <!-- layers -->
+  <g font-size="21" font-weight="600" fill="#1c1c1e">
+    <rect x="60" y="150" width="520" height="84" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
+    <text x="84" y="186">Reflection</text>
+    <rect x="60" y="250" width="520" height="84" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
+    <text x="84" y="286">Deliberation</text>
+    <rect x="60" y="350" width="520" height="84" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
+    <text x="84" y="386">Skills</text>
+    <rect x="60" y="450" width="520" height="84" rx="10" fill="#ffffff" stroke="#8a8a8e" stroke-width="1.5"/>
+    <text x="84" y="486">Reflexes</text>
+  </g>
+  <g font-size="16" fill="#5c5c60">
+    <text x="84" y="212">offline, while docked: memory consolidation</text>
+    <text x="84" y="312">local LLM first, a larger hosted model only on escalation</text>
+    <text x="84" y="412">code: dock, turn, look</text>
+    <text x="84" y="512">code, instant: stop word, battery floor, watchdog</text>
+  </g>
+  <!-- requests into the governor -->
+  <g stroke="#8a8a8e" stroke-width="2" fill="none">
+    <path d="M580 192 H640 V330 H694"/>
+    <path d="M580 292 H640"/>
+    <path d="M580 392 H640 V330"/>
+    <path d="M580 478 H640 V392"/>
+  </g>
+  <path d="M694 330 l-12 -7 v14 z" fill="#8a8a8e"/>
+
+  <!-- governor -->
+  <rect x="700" y="232" width="200" height="196" rx="12" fill="#b3401f"/>
+  <text x="800" y="276" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Governor</text>
+  <g font-size="15" fill="#ffffff" text-anchor="middle">
+    <text x="800" y="308">who asked (taint)</text>
+    <text x="800" y="332">halt latch</text>
+    <text x="800" y="356">axis cap, burst length</text>
+    <text x="800" y="380">battery, fresh telemetry</text>
+    <text x="800" y="404">refuse, never clamp</text>
+  </g>
+
+  <!-- body port and link -->
+  <path d="M900 330 H954" stroke="#8a8a8e" stroke-width="2" fill="none"/>
+  <path d="M954 330 l-12 -7 v14 z" fill="#8a8a8e"/>
+  <rect x="960" y="282" width="180" height="96" rx="10" fill="#ffffff" stroke="#c9c9cc" stroke-width="1.5"/>
+  <text x="1050" y="322" font-size="21" font-weight="600" fill="#1c1c1e" text-anchor="middle">Body port</text>
+  <text x="1050" y="348" font-size="15" fill="#5c5c60" text-anchor="middle">setpoints with a deadman</text>
+  <path d="M1050 378 V436" stroke="#8a8a8e" stroke-width="2" fill="none"/>
+  <path d="M1050 442 l-7 -12 h14 z" fill="#8a8a8e"/>
+  <rect x="960" y="446" width="180" height="88" rx="10" fill="#e6e6e3" stroke="#c9c9cc" stroke-width="1.5"/>
+  <text x="1050" y="484" font-size="21" font-weight="600" fill="#1c1c1e" text-anchor="middle">Robot</text>
+  <text x="1050" y="510" font-size="15" fill="#5c5c60" text-anchor="middle">simulated in this repo</text>
+
+  <!-- stop path -->
+  <path d="M580 510 H954" stroke="#b3401f" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+  <path d="M954 510 l-13 -8 v16 z" fill="#b3401f"/>
+  <text x="768" y="500" font-size="16" font-weight="700" fill="#b3401f" text-anchor="middle">STOP: own thread, never gated, never refused</text>
+
+  <text x="60" y="590" font-size="16" fill="#5c5c60">Prompts are never the enforcement layer. Ambient speech and text the camera reads cannot start any action.</text>
+</svg>
