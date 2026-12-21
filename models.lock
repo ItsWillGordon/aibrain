@@ -1,0 +1,12 @@
+# Public model files the private project pins by checksum. Nothing in this repo downloads or loads them.
+# name	file	sha256	size	licence	source	ctx
+lfm26-q4km	LFM2.5-2.6B-Q4_K_M.gguf	02a8b7e17487d326e46d68ce0ba24211e1b80a14c4cd0597fa73c1cd697f52ed	1674455040	LFM Open License v1.0	https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/main/LFM2.5-2.6B-Q4_K_M.gguf	131072
+lfm26-qad	LFM2.5-2.6B-QAD-Q4_0.gguf	a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03	1593894944	LFM Open License v1.0	https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/main/LFM2.5-2.6B-QAD-Q4_0.gguf	131072
+lfm12-q4km	LFM2.5-1.2B-Instruct-Q4_K_M.gguf	b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5	730895168	LFM Open License v1.0	https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf	-
+minicpm5-2b	MiniCPM5-2B-Q4_K_M.gguf	ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd	1561318368	Apache-2.0	https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q4_K_M.gguf	-
+granite42-3b	granite-4.2-3b-Q4_K_M.gguf	e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5	2244011552	Apache-2.0	https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/main/granite-4.2-3b-Q4_K_M.gguf	131072
+lfm3-17b-q4km	LFM3-1.7B-Q4_K_M.gguf	3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4	1099627808	LFM Open License v1.0	https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf	-
+potion8m-model	potion-base-8M/model.safetensors	f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2	30236760	MIT	https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/model.safetensors	-
+potion8m-vocab	potion-base-8M/tokenizer.json	e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50	683666	MIT	https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer.json	-
+potion8m-config	potion-base-8M/config.json	2a6ac0e9aaa356a68a5688070db78fc3a464fefe85d2f06a1905ce3718687553	202	MIT	https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/config.json	-
+qwen35-4b-q4km	Qwen3.5-4B-Q4_K_M.gguf	217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14	3032091584	Apache-2.0	https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf	-

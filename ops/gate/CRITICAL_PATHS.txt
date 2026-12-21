@@ -1,0 +1,12 @@
+# Critical paths: a diff touching any of these needs a second, focused review before it merges.
+# One glob per line ('**' = any depth, {a,b} braces allowed). Append, never remove without a reason.
+# `critical_paths_check.py --verify` fails when a line matches no file.
+src/aibrain/core/events.py          # the Origin taint enum and who may act, command or stop
+src/aibrain/core/governor.py        # the machine-load governor (what gets shed, and when)
+src/aibrain/body/governor_rules.py  # the pure motion rules and the halt latch
+src/aibrain/body/port.py            # the one door to the robot's motion
+src/aibrain/body/emergency.py       # the stop path that needs nothing but a socket write
+src/aibrain/body/reflexes.py        # watchdog, battery floor, stale-telemetry stop
+src/aibrain/mind/router.py          # STOP matching and the local-first routing rules
+src/aibrain/confirm/tickets.py      # Tier-2 confirmation tickets
+src/aibrain/memory/packets.py       # the one place memory becomes model-bound text
