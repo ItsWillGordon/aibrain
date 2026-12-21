@@ -1,0 +1,104 @@
+# Example service registry for dev.aibrain.watch (src/aibrain/core/supervisor.py).
+# This file lists what the supervisor WATCHES; it never installs or loads anything.
+# The labels, ports and budgets are examples. Every network health target must be loopback.
+#
+# name         key used in state/hb/<name> and in metrics keys svc.<name>.rss_mb / svc.<name>.cpu
+# label        launchd label (gui domain); the supervisor restarts a stale service with kickstart -k
+# plist        repo-relative plist template (not shipped in this repo)
+# heartbeat    true: the service writes state/hb/<name> only when its loop makes progress
+#              (aibrain.core.supervisor.write_heartbeat); older than 3 x 5 s counts as stale
+# health       "" (none) | "http://127.0.0.1:<port>/<path>" (GET, 200) | "tcp://127.0.0.1:<port>"
+#              | "unix:<path under the data root>"; three failed checks in a row count as unhealthy.
+#              tcp: the peer must keep the connection open 0.5 s (a forwarder with nothing behind
+#              it accepts and closes at once)
+# health_flag  a file under the data root; the service is healthy while the file is ABSENT
+# rss_budget_mb  budget for the service process (over it after a recycle feeds governor L3)
+# recycle      "growth": restart when RSS grows > 5 MB/h and > 1.3x its 1 h baseline, only when
+#              the robot is idle and docked | "never": never restarted for memory
+# enabled      false: listed, not watched
+# grace_s      seconds after a (re)start before the service is judged
+# fail_s       optional: unhealthy only once the health check has ALSO failed this many seconds
+#              in a row (0, the default: three failed checks, about 15 s)
+
+[[service]]
+name = "core"
+label = "dev.aibrain.brain"
+plist = "ops/launchd/dev.aibrain.brain.plist"
+heartbeat = true
+health = "http://127.0.0.1:47113/health"
+rss_budget_mb = 300
+recycle = "growth"
+enabled = true
+grace_s = 30
+
+[[service]]
+name = "host"
+label = "dev.aibrain.helper"
+plist = "ops/launchd/dev.aibrain.helper.plist"
+heartbeat = false
+# The core writes this flag while the helper app answers no ping and removes it when it
+# answers again. A flag check has its own key: `health` names network or socket targets only.
+health = ""
+health_flag = "state/host_silent"
+rss_budget_mb = 150
+recycle = "growth"
+enabled = true
+grace_s = 30
+
+[[service]]
+name = "bridge"
+label = "dev.aibrain.robotlink"
+plist = "ops/launchd/dev.aibrain.robotlink.plist"
+heartbeat = false
+health = "tcp://127.0.0.1:47178"
+rss_budget_mb = 2048
+recycle = "never"
+enabled = true
+grace_s = 300       # the robot link (private, not part of this repo) is slow to start
+fail_s = 120        # a transient blip must not restart the link
+
+[[service]]
+name = "caffeinate"
+label = "dev.aibrain.awake"
+plist = "ops/launchd/dev.aibrain.awake.plist"
+heartbeat = false
+health = ""
+rss_budget_mb = 20
+recycle = "never"
+enabled = true
+grace_s = 10
+
+[[service]]
+name = "mcp"
+label = "dev.aibrain.tools"
+plist = "ops/launchd/dev.aibrain.tools.plist"
+heartbeat = true
+health = "http://127.0.0.1:47127/health"
+rss_budget_mb = 150
+recycle = "growth"
+enabled = false
+grace_s = 30
+
+[[service]]
+name = "llm"
+label = "dev.aibrain.localmodel"
+# The governor's L3 shedder (aibrain.core.llm_shed) unloads it and writes state/llm-shed; the
+# supervisor treats that flag as an intended stop and gives a fresh start grace when it goes.
+plist = "ops/launchd/dev.aibrain.localmodel.plist"
+heartbeat = false
+health = "http://127.0.0.1:47149/health"
+rss_budget_mb = 2300
+recycle = "never"
+enabled = true
+grace_s = 120       # model page-in plus the warm-up
+
+[[service]]
+name = "voice"
+label = "dev.aibrain.speech"
+plist = "ops/launchd/dev.aibrain.speech.plist"
+heartbeat = true
+health = "unix:run/voice.sock"
+rss_budget_mb = 700
+recycle = "growth"
+enabled = true
+grace_s = 30
