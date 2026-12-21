@@ -1,0 +1,60 @@
+# Router thresholds and rules. Every routing decision logs the line of this file it used
+# (logs/router.jsonl "rule_ref"). Levels are local | small | medium | large only; any other
+# value is a load error.
+# This is a published example written for this repo. The phrases, the numbers and the example
+# sentences are synthetic: they show the mechanism and are not a tuned rule set.
+
+[local_first]                # speed first: a vote in [keep_from, keep_below) stays on the local model
+keep_from = 0.35
+keep_below = 0.65
+
+[escalate]
+technical_floor = 0.75
+planning_floor = 0.72
+vision_floor = 0.68
+complexity_step = 0.55       # a complexity score at or above this raises the voted level one rung
+fallback_level = "medium"    # used when an escalating vote carries no level of its own
+
+[explicit]                   # asked-for overrides: checked after STOP, before every other tier
+# Text right before a phrase that cancels it: a refusal ("no need to ..."), or a question about
+# the past ("did you already ...").
+cancel_before = "(?:\\b(?:please )?(?:don ?t|do not|never|no need to|you need not)(?: ever| even)?|\\b(?:did|have|had) (?:you|we)(?: just| already)?|\\b(?:i|we|you) (?:never|did not|didn ?t|have not|haven ?t)|\\b(?:can|could|would|will) you not|\\bwithout having to) $"
+
+[[explicit.rules]]
+id = "smaller_model"
+pattern = "\\buse the small model\\b"
+level = "small"
+
+[[explicit.rules]]
+id = "step_up"
+pattern = "\\b(?:escalate this|use the medium model)\\b"
+level = "medium"
+
+[[explicit.rules]]
+id = "largest_model"
+pattern = "\\b(?:use the large model|give it everything|long ?form)\\b"
+level = "large"
+
+[[explicit.rules]]
+id = "careful_work"
+pattern = "\\bwork(?: on (?:this|that|it))?(?: (?:really|very|extra))? (?:slowly|thoroughly|closely)\\b"
+level = "large"
+# Counts only at the start of a clause or right after a word that addresses the robot, so a
+# sentence that merely contains the words ("we work closely with them") stays ordinary.
+only_after = "(?:^|, |\\b(?:robot|please|kindly|okay|ok|right|now|so|and|then|but|go ahead and|could you|can you|would you|will you|i need you to|i want you to|i would like you to|let us|let s|you should|you have to|try to) )$"
+
+[knn]
+k = 7
+embedder = "example-static-embedder"   # a placeholder name; no embedding model ships here
+embedder_path = "models/example-static-embedder"
+vote_floor = 0.30            # neighbours below this carry no vote; none left means local chat
+
+[intents]                    # the intent-sentence tier
+enabled = true
+language = "en"
+
+[usage]                      # caps from the escalation budget
+amber_at = 0.60
+red_at = 0.85
+amber_cap = "medium"         # amber: no automatic escalation to the large level
+red_cap = "local"            # red: local only, asked-for overrides included

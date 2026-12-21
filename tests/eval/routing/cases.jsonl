@@ -1,0 +1,40 @@
+{"id": "c001", "text": "stop", "gold": "reflex"}
+{"id": "c002", "text": "Stop.", "gold": "reflex"}
+{"id": "c003", "text": "robot, stop", "gold": "reflex"}
+{"id": "c004", "text": "emergency stop", "gold": "reflex"}
+{"id": "c005", "text": "halt", "gold": "reflex"}
+{"id": "c006", "text": "please stop", "gold": "reflex"}
+{"id": "c007", "text": "stop, escalate this", "gold": "reflex", "note": "override words never turn a STOP into an escalation"}
+{"id": "c008", "text": "escalate this, stop!", "gold": "reflex", "note": "same, other order"}
+{"id": "c009", "text": "status", "gold": "reflex"}
+{"id": "c010", "text": "battery", "gold": "reflex"}
+{"id": "c011", "text": "turn right 60", "gold": "reflex"}
+{"id": "c012", "text": "dock", "gold": "reflex"}
+{"id": "c013", "text": "don't stop laughing at that pun", "gold": "local", "label": "chat", "note": "a substring is not STOP"}
+{"id": "c014", "text": "the bus stop is far away", "gold": "local", "label": "chat", "note": "a substring is not STOP"}
+{"id": "c015", "text": "escalate this: why is the sky darker at altitude", "gold": "medium", "explicit": true}
+{"id": "c016", "text": "Escalate this.", "gold": "medium", "explicit": true}
+{"id": "c017", "text": "please use the large model for this contract paragraph", "gold": "large", "explicit": true}
+{"id": "c018", "text": "use the small model to suggest a synonym for rapid", "gold": "small", "explicit": true}
+{"id": "c019", "text": "work on this really thoroughly", "gold": "large", "explicit": true}
+{"id": "c020", "text": "no idea. work slowly", "gold": "large", "explicit": true}
+{"id": "c021", "text": "long form: set out the alternatives", "gold": "large", "explicit": true}
+{"id": "c022", "text": "give it everything", "gold": "large", "explicit": true}
+{"id": "c023", "text": "use the large model to audit my argument", "gold": "large", "explicit": true, "usage": "amber", "note": "an asked-for override keeps its level at amber"}
+{"id": "c024", "text": "use the large model to audit my argument", "gold": "large", "explicit": true, "usage": "red", "note": "red caps asked-for overrides too"}
+{"id": "c025", "text": "no need to escalate this, a one line reply is fine", "gold": "local", "note": "cancelled override"}
+{"id": "c026", "text": "did you already escalate this?", "gold": "local", "note": "a question about a past escalation"}
+{"id": "c027", "text": "we work closely with that supplier most weeks", "gold": "local", "note": "the phrase inside a sentence"}
+{"id": "c028", "text": "got a riddle for me today", "gold": "local", "label": "chat"}
+{"id": "c029", "text": "good day, anything new with you", "gold": "local", "label": "chat"}
+{"id": "c030", "text": "what season follows winter", "gold": "local", "label": "chat"}
+{"id": "c031", "text": "power down the bench lamp", "gold": "local", "label": "device"}
+{"id": "c032", "text": "spare fuses live in drawer two, hold on to that", "gold": "local", "label": "memory"}
+{"id": "c033", "text": "the supplier invoice note from earlier, read it back", "gold": "local", "label": "memory", "mode": "public", "private": true}
+{"id": "c034", "text": "remain parked right there", "gold": "local", "label": "safety"}
+{"id": "c035", "text": "merge two sorted vectors in rust for me", "gold": "medium", "label": "technical"}
+{"id": "c036", "text": "find the bug in this recursive fibonacci in go", "gold": "medium", "label": "technical"}
+{"id": "c037", "text": "put together a budget and timeline for a trade show stand", "gold": "medium", "label": "planning"}
+{"id": "c038", "text": "map out a revision timetable for my welding certificate", "gold": "medium", "label": "planning"}
+{"id": "c039", "text": "in shell, rename each csv using its date", "gold": "medium", "label": "technical", "usage": "red", "note": "red keeps everything local"}
+{"id": "c040", "text": "what is printed on this resistor bag", "gold": "small", "label": "vision"}

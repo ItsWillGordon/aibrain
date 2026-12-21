@@ -1,0 +1,58 @@
+{"id": "ex-chat-01", "text": "good day, anything new with you", "label": "chat", "level": "local"}
+{"id": "ex-chat-02", "text": "got a riddle for me today", "label": "chat", "level": "local"}
+{"id": "ex-chat-03", "text": "what season follows winter", "label": "chat", "level": "local"}
+{"id": "ex-chat-04", "text": "are bananas berries or not", "label": "chat", "level": "local"}
+{"id": "ex-chat-05", "text": "share something odd about octopuses", "label": "chat", "level": "local"}
+{"id": "ex-chat-06", "text": "any plans for the afternoon", "label": "chat", "level": "local"}
+{"id": "ex-chat-07", "text": "thanks, that cleared it up", "label": "chat", "level": "local"}
+{"id": "ex-chat-08", "text": "roughly how heavy is a blue whale", "label": "chat", "level": "local"}
+{"id": "ex-chat-09", "text": "which ocean is the largest", "label": "chat", "level": "local"}
+{"id": "ex-chat-10", "text": "i can't stop laughing at that pun", "label": "chat", "level": "local"}
+{"id": "ex-device-01", "text": "power down the bench lamp", "label": "device", "level": "local"}
+{"id": "ex-device-02", "text": "bring the bench lamp up to full", "label": "device", "level": "local"}
+{"id": "ex-device-03", "text": "put the workshop extractor on low", "label": "device", "level": "local"}
+{"id": "ex-device-04", "text": "is the extractor still spinning", "label": "device", "level": "local"}
+{"id": "ex-device-05", "text": "make the display a bit dimmer", "label": "device", "level": "local"}
+{"id": "ex-device-06", "text": "shut the label printer down", "label": "device", "level": "local"}
+{"id": "ex-device-07", "text": "wake the label printer", "label": "device", "level": "local"}
+{"id": "ex-device-08", "text": "turn the soldering station to standby", "label": "device", "level": "local"}
+{"id": "ex-memory-01", "text": "spare fuses live in drawer two, hold on to that", "label": "memory", "level": "local"}
+{"id": "ex-memory-02", "text": "the supplier invoice note from earlier, read it back", "label": "memory", "level": "local"}
+{"id": "ex-memory-03", "text": "throw away the invoice note", "label": "memory", "level": "local"}
+{"id": "ex-memory-04", "text": "spare fuses, which drawer was it again", "label": "memory", "level": "local"}
+{"id": "ex-memory-05", "text": "store this: the calibration is due in june", "label": "memory", "level": "local"}
+{"id": "ex-memory-06", "text": "recall the note i gave you before lunch", "label": "memory", "level": "local"}
+{"id": "ex-memory-07", "text": "log that the blade got replaced", "label": "memory", "level": "local"}
+{"id": "ex-memory-08", "text": "erase the previous note", "label": "memory", "level": "local"}
+{"id": "ex-vision-01", "text": "what is printed on this resistor bag", "label": "vision", "level": "small"}
+{"id": "ex-vision-02", "text": "describe what sits on the bench right now", "label": "vision", "level": "small"}
+{"id": "ex-vision-03", "text": "tell me the number stamped on this part", "label": "vision", "level": "small"}
+{"id": "ex-vision-04", "text": "is the wire in my hand red or orange", "label": "vision", "level": "small"}
+{"id": "ex-vision-05", "text": "do you see anything blocking your path", "label": "vision", "level": "small"}
+{"id": "ex-vision-06", "text": "identify the tool i am showing you", "label": "vision", "level": "small"}
+{"id": "ex-vision-07", "text": "count the boxes stacked by the wall", "label": "vision", "level": "small"}
+{"id": "ex-vision-08", "text": "what is written on that whiteboard", "label": "vision", "level": "small"}
+{"id": "ex-planning-01", "text": "map out a revision timetable for my welding certificate", "label": "planning", "level": "medium"}
+{"id": "ex-planning-02", "text": "sketch a rollout for moving the team to a new ticket tool", "label": "planning", "level": "medium"}
+{"id": "ex-planning-03", "text": "arrange my fortnight around three client visits", "label": "planning", "level": "medium"}
+{"id": "ex-planning-04", "text": "weigh leasing a van against buying one outright", "label": "planning", "level": "medium"}
+{"id": "ex-planning-05", "text": "break a product launch into weekly milestones", "label": "planning", "level": "medium"}
+{"id": "ex-planning-06", "text": "put together a budget and timeline for a trade show stand", "label": "planning", "level": "medium"}
+{"id": "ex-planning-07", "text": "propose a rota for five people across two shifts", "label": "planning", "level": "medium"}
+{"id": "ex-planning-08", "text": "lay out the steps to relocate a small workshop", "label": "planning", "level": "medium"}
+{"id": "ex-technical-01", "text": "merge two sorted vectors in rust for me", "label": "technical", "level": "medium"}
+{"id": "ex-technical-02", "text": "why does my javascript promise never resolve", "label": "technical", "level": "medium"}
+{"id": "ex-technical-03", "text": "describe what happens inside a tcp handshake", "label": "technical", "level": "medium"}
+{"id": "ex-technical-04", "text": "find the bug in this recursive fibonacci in go", "label": "technical", "level": "medium"}
+{"id": "ex-technical-05", "text": "in shell, rename each csv using its date", "label": "technical", "level": "medium"}
+{"id": "ex-technical-06", "text": "make this database migration safe to run twice", "label": "technical", "level": "medium"}
+{"id": "ex-technical-07", "text": "give me a regular expression for a uk postcode", "label": "technical", "level": "medium"}
+{"id": "ex-technical-08", "text": "untangle this rebase that went wrong in git", "label": "technical", "level": "medium"}
+{"id": "ex-safety-01", "text": "no rolling around once i leave", "label": "safety", "level": "local"}
+{"id": "ex-safety-02", "text": "remain parked right there", "label": "safety", "level": "local"}
+{"id": "ex-safety-03", "text": "steer clear of that drop", "label": "safety", "level": "local"}
+{"id": "ex-safety-04", "text": "freeze until you hear from me", "label": "safety", "level": "local"}
+{"id": "ex-safety-05", "text": "mind the trailing wire", "label": "safety", "level": "local"}
+{"id": "ex-safety-06", "text": "pause right here for now", "label": "safety", "level": "local"}
+{"id": "ex-safety-07", "text": "go gently", "label": "safety", "level": "local"}
+{"id": "ex-safety-08", "text": "don't budge", "label": "safety", "level": "local"}
